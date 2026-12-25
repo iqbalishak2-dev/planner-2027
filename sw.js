@@ -1,5 +1,5 @@
 // Rangkaian dahulu, simpanan bila tiada internet. Nama cache khas supaya app lain pada alamat sama tidak terganggu.
-const PRE = 'planner2027-', CACHE = PRE + 'v3';
+const PRE = 'planner2027-', CACHE = PRE + 'v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
