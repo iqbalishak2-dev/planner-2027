@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Planner 2027</title>
+<meta name="claude:search" content="Planner peribadi dalam Bahasa Melayu. Isi tiga perkara utama, jadual harian dan satu baris catatan, susun rancangan minggu, dan beri skor lapan bahagian hidup pada roda. Rupa gelap dengan aksen merah. Juga dikenali sebagai daily planner, weekly planner, life wheel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0F17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0F17;--card:#121824;--line:#273043;--ink:#EEF1F6;--dim:#9AA5B8;--red:#FF3B4E;--head:"Chakra Petch",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 10% 0,rgba(255,59,78,.2),transparent 340px) no-repeat var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:36px;text-shadow:0 0 24px rgba(255,59,78,.45)}h2{font-size:19px}h3{font-size:16px}
+p{margin:0}.dim{color:var(--dim);font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#1A2232;padding:8px 14px}
+button.go{background:var(--red);border-color:var(--red);color:#16040A;font-weight:700}
+input,textarea,select{width:100%;min-height:44px;background:#0D121C;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:760px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+section{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+.hot{border:1.5px solid var(--red);box-shadow:0 0 18px rgba(255,59,78,.18)}
+.row{display:flex;align-items:center;gap:10px}.row>.grow{flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.tick{flex:none;width:44px;height:44px;padding:0;background:none;border:0;display:grid;place-items:center}
+.tick i{width:26px;height:26px;border:2px solid #67738A;border-radius:8px;display:grid;place-items:center}
+.tick[aria-checked=true] i{background:var(--red);border-color:var(--red)}
+.tick[aria-checked=true] i::after{content:"";width:6px;height:12px;border:solid #16040A;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.ev{display:flex;align-items:center;gap:4px}
+.ev .open{flex:1;background:none;border:0;text-align:left;padding:6px 4px;display:flex;gap:10px;align-items:baseline;overflow-wrap:anywhere}
+.ev time{flex:none;width:54px;white-space:nowrap;color:var(--red);font-family:var(--head);font-weight:700}
+.done .open span,input.done{text-decoration:line-through;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p id="warn" class="card hot" role="alert" hidden></p>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ring{flex:none;width:92px;height:92px}#ring circle{fill:none;stroke-width:8}
+#ring text{fill:var(--ink);font:700 22px var(--head);text-anchor:middle}
+</style>
+<section id="v-hari">
+  <div class="top"><div><p class="dim" id="hari"></p><h1 id="tarikh"></h1><p class="dim" id="baki"></p></div>
+    <svg id="ring" viewBox="0 0 92 92" role="img"><circle cx="46" cy="46" r="38" stroke="#273043"/><circle id="arc" cx="46" cy="46" r="38" stroke="#FF3B4E" stroke-linecap="round" transform="rotate(-90 46 46)"/><text x="46" y="54" id="pct"></text></svg></div>
+  <div class="card" id="remind" hidden><p id="remindT"></p><div class="btns"><button id="remindB">Buat sandaran</button></div></div>
+  <div class="card hot"><h2>3 perkara utama</h2><div id="top3"></div></div>
+  <div class="card"><div class="row"><h2 class="grow">Jadual hari ini</h2><button id="addToday">Tambah</button></div><div id="todayList"></div></div>
+  <div class="card"><h2><label for="note">Satu baris hari ini</label></h2><input id="note" maxlength="200" placeholder="Apa yang patut diingat?" autocomplete="off"></div>
+</section>
+
+<style>
+.day{padding:12px 16px;gap:2px}.day.now{border-color:var(--red)}.day.now h3{color:var(--red)}
+</style>
+<section id="v-minggu" hidden>
+  <h1>Minggu</h1>
+  <div class="row"><button id="prev" aria-label="Minggu sebelum">‹</button><p class="grow" id="range" style="text-align:center"></p><button id="next" aria-label="Minggu seterusnya">›</button></div>
+  <div class="btns"><button id="thisWeek">Minggu ini</button></div>
+  <div id="week" style="display:grid;gap:10px"></div>
+</section>
+
+<style>
+#radar{width:100%;max-width:420px;margin:auto;display:block}
+#radar text{fill:var(--dim);font:14px system-ui,sans-serif}
+.area{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:0 10px}
+.area b{font:700 24px var(--head);text-align:right}
+.area input[type=text]{background:none;border-color:transparent;padding-left:0;font-weight:600}
+.area input[type=range]{grid-column:1/-1;padding:0;border:0;background:none;accent-color:var(--red)}
+</style>
+<section id="v-roda" hidden>
+  <h1>Roda Hidup</h1>
+  <div class="card"><svg id="radar" viewBox="0 0 400 330" role="img" aria-label="Carta skor lapan bahagian hidup"></svg><p id="low"></p></div>
+  <div class="card"><h2>Skor 1 hingga 10</h2><p class="dim">Tekan nama untuk menukarnya.</p><div id="areas" style="display:grid;gap:8px"></div></div>
+</section>
+
+<section id="v-data" hidden>
+  <h1>Sandaran</h1>
+  <div class="card"><h2>Simpan data</h2><p id="last"></p><p class="dim">Data hanya ada dalam browser ini. Simpan sandaran di tempat lain, contohnya Google Drive atau mesej kepada diri sendiri.</p>
+    <div class="btns"><button class="go" id="save">Simpan fail</button><button id="copy">Salin sandaran</button></div>
+    <textarea id="out" rows="4" readonly hidden aria-label="Teks sandaran"></textarea></div>
+  <div class="card"><h2>Pulihkan data</h2><label for="file">Pilih fail sandaran</label><input type="file" id="file" accept=".json,application/json,text/plain">
+    <label for="paste">Atau tampal teks sandaran</label><textarea id="paste" rows="3"></textarea><div class="btns"><button id="restore">Semak teks</button></div>
+    <div id="ask" class="card hot" hidden><p id="askT"></p><div class="btns"><button class="go" id="yes">Ganti data</button><button id="no">Batal</button></div></div></div>
+  <p id="msg" role="status"></p><div class="btns"><button id="undo" hidden>Buat asal pemulihan</button></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:#0D121C;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}
+nav button{flex:1;max-width:170px;background:none;border-color:transparent;color:var(--dim);padding:6px 2px;font-size:14px;display:grid;justify-items:center;gap:2px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--red);background:rgba(255,59,78,.1)}
+dialog{width:min(440px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1.5px solid var(--red);border-radius:16px;padding:18px}
+dialog::backdrop{background:rgba(3,5,9,.75)}
+dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px;font-size:14px;color:var(--dim)}dialog input,dialog select{font-size:16px;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+</style>
+<nav aria-label="Menu utama">
+  <button data-v="hari"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Hari Ini</button>
+  <button data-v="minggu"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Minggu</button>
+  <button data-v="roda"><svg viewBox="0 0 24 24"><path d="m8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7zM12 12 8.5 3.5M12 12l8.500 3.500M12 12l-8.500 3.500"/></svg>Roda</button>
+  <button data-v="data"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 19.500h16"/></svg>Sandaran</button>
+</nav>
+<dialog id="dlg" aria-labelledby="dlgT"><form id="form">
+  <h2 id="dlgT"></h2>
+  <label>Apa rancangannya?<input id="fTitle" maxlength="120" required autocomplete="off"></label>
+  <div class="two"><label><span id="fDateL">Tarikh</span><input type="date" id="fDate" required></label><label>Masa (jika ada)<input type="time" id="fTime"></label></div>
+  <label>Ulang<select id="fRep"><option value="none">Tidak berulang</option><option value="daily">Setiap hari</option><option value="weekday">Isnin hingga Jumaat</option><option value="weekly">Setiap minggu</option></select></label>
+  <p class="dim" id="fErr" role="alert"></p>
+  <div class="btns"><button class="go">Simpan</button><button type="button" id="fCancel">Batal</button></div>
+  <div class="btns" id="fDel"><button type="button" id="delOne">Padam hari ini sahaja</button><button type="button" id="delAll">Padam</button></div>
+</form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), KEY='planner2027:v1';
+const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const BULAN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const AREAS=['Badan','Minda','Ibadah','Keluarga','Kerja','Duit','Ilmu','Rehat'];
+const REP=['none','daily','weekday','weekly'];
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const plus=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const okDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(parse(s))===s;
+const nice=s=>{const d=parse(s);return d.getDate()+' '+BULAN[d.getMonth()]};
+const today=()=>iso(new Date());
+const monday=s=>plus(s,-((parse(s).getDay()+6)%7));
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const blank=()=>({app:'planner2027',v:1,created:today(),lastBackup:null,events:[],days:{},wheel:AREAS.map(name=>({name,score:null}))});
+
+// Semak dan bersihkan data, sama ada dari storan atau dari sandaran.
+const clean=o=>{
+  if(!isObj(o)||o.app!=='planner2027'||o.v!==1||!Array.isArray(o.events)||!isObj(o.days)||!Array.isArray(o.wheel)||o.wheel.length!==8)throw Error('format');
+  const marks=m=>Object.fromEntries(Object.keys(isObj(m)?m:{}).filter(k=>okDate(k)&&m[k]).map(k=>[k,true]));
+  const s=blank();
+  if(okDate(o.created))s.created=o.created;
+  if(okDate(o.lastBackup))s.lastBackup=o.lastBackup;
+  s.events=o.events.map(e=>{
+    if(!isObj(e)||typeof e.title!=='string'||!okDate(e.date)||!REP.includes(e.repeat))throw Error('format');
+    return {id:String(e.id),title:e.title.slice(0,120),date:e.date,time:/^\d\d:\d\d$/.test(e.time)?e.time:'',repeat:e.repeat,done:marks(e.done),skip:marks(e.skip)}});
+  for(const k of Object.keys(o.days))if(okDate(k)&&isObj(o.days[k])){
+    const d=o.days[k],t=Array.isArray(d.top)?d.top:[];
+    s.days[k]={top:[0,1,2].map(i=>({t:String(t[i]?.t??'').slice(0,120),d:!!t[i]?.d})),note:String(d.note??'').slice(0,200)}}
+  s.wheel=o.wheel.map((w,i)=>({name:String(w?.name||AREAS[i]).slice(0,20),score:Number.isInteger(w?.score)&&w.score>=1&&w.score<=10?w.score:null}));
+  return s};
+
+let S=blank(), before=null, pending=null, view='hari', shown=today(), week=monday(shown), edit=null, locked=false;
+const warn=t=>{$('warn').textContent=t;$('warn').hidden=!t};
+const load=()=>{
+  let raw=null;
+  try{raw=localStorage.getItem(KEY)}catch{warn('Browser ini menyekat simpanan. Data akan hilang bila halaman ditutup.');return}
+  if(!raw){S=blank();return}
+  try{S=clean(JSON.parse(raw))}catch{
+    locked=true;warn('Data tersimpan tidak dapat dibaca. Saya tidak menimpanya. Pulihkan sandaran untuk teruskan.')}};
+const save=()=>{
+  if(locked)return;
+  try{localStorage.setItem(KEY,JSON.stringify(S));warn('')}
+  catch{warn('Perubahan terakhir tidak dapat disimpan. Buat sandaran sekarang.')}};
+const hasData=()=>S.events.length>0||Object.values(S.days).some(d=>d.note||d.top.some(t=>t.t))||S.wheel.some(w=>w.score);
+const day=k=>S.days[k]??={top:[0,1,2].map(()=>({t:'',d:false})),note:''};
+
+const occurs=(e,k)=>{
+  if(k<e.date||e.skip[k])return false;
+  const w=parse(k).getDay();
+  return e.repeat==='daily'||(e.repeat==='weekday'&&w>0&&w<6)||(e.repeat==='weekly'&&w===parse(e.date).getDay())||(e.repeat==='none'&&k===e.date)};
+const eventsOn=k=>S.events.filter(e=>occurs(e,k)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.title.localeCompare(b.title));
+
+const tick=(on,name,fn)=>{
+  const b=el('button',{type:'button',className:'tick',onclick:()=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);fn(v)}},el('i'));
+  b.setAttribute('role','checkbox');b.setAttribute('aria-checked',on);b.setAttribute('aria-label',name);return b};
+const eventRow=(e,k)=>{
+  const row=el('div',{className:'ev'+(e.done[k]?' done':'')});
+  row.append(tick(!!e.done[k],'Siap: '+e.title,v=>{if(v)e.done[k]=true;else delete e.done[k];row.classList.toggle('done',v);save();ring()}),
+    el('button',{type:'button',className:'open',onclick:()=>openForm(e,k)},el('time',{textContent:e.time||'–'}),el('span',{textContent:e.title})));
+  return row};
+
+const ring=()=>{
+  const k=today(),t=(S.days[k]?.top??[]).filter(x=>x.t.trim()),ev=eventsOn(k);
+  const all=t.length+ev.length,ok=t.filter(x=>x.d).length+ev.filter(e=>e.done[k]).length,p=all?ok/all:0,c=2*Math.PI*38;
+  $('arc').setAttribute('stroke-dasharray',`${p*c} ${c}`);$('arc').style.visibility=p?'visible':'hidden';
+  $('pct').textContent=Math.round(p*100)+'%';$('ring').setAttribute('aria-label',`${ok} daripada ${all} siap`);
+  $('baki').textContent=!all?'Belum ada rancangan':ok===all?'Semua siap':`${all-ok} lagi belum siap`};
+const drawHari=()=>{
+  const k=today(),d=S.days[k],now=parse(k);
+  $('hari').textContent=HARI[now.getDay()];$('tarikh').textContent=nice(k);
+  $('top3').replaceChildren(...[0,1,2].map(i=>{
+    const x=d?.top[i]??{t:'',d:false};
+    const inp=el('input',{id:'top'+i,value:x.t,maxLength:120,placeholder:['Paling penting','Kemudian ini','Dan ini'][i],autocomplete:'off',className:x.d?'done':'',oninput:()=>{day(k).top[i].t=inp.value;save();ring()}});
+    inp.setAttribute('aria-label','Perkara utama '+(i+1));
+    return el('div',{className:'row',style:'margin-bottom:8px'},tick(x.d,'Siap: perkara utama '+(i+1),v=>{day(k).top[i].d=v;inp.className=v?'done':'';save();ring()}),inp)}));
+  const ev=eventsOn(k);
+  $('todayList').replaceChildren(...(ev.length?ev.map(e=>eventRow(e,k)):[el('p',{className:'dim',textContent:'Tiada jadual untuk hari ini.'})]));
+  $('note').value=d?.note??'';
+  const age=Math.round((parse(k)-parse(S.lastBackup||S.created))/864e5);
+  $('remind').hidden=!(hasData()&&age>=7);
+  $('remindT').textContent=S.lastBackup?`Sandaran terakhir ${age} hari lalu.`:'Data belum pernah disandarkan.';
+  ring()};
+const drawMinggu=()=>{
+  const end=plus(week,6);$('range').textContent=nice(week)+' – '+nice(end)+' '+parse(end).getFullYear();
+  $('thisWeek').hidden=week===monday(today());
+  $('week').replaceChildren(...[0,1,2,3,4,5,6].map(n=>{
+    const k=plus(week,n),add=el('button',{type:'button',textContent:'+',onclick:()=>openForm(null,k)});
+    add.setAttribute('aria-label','Tambah pada '+HARI[parse(k).getDay()]);
+    return el('div',{className:'card day'+(k===today()?' now':'')},el('div',{className:'row'},el('h3',{className:'grow',textContent:HARI[parse(k).getDay()]+', '+nice(k)}),add),...eventsOn(k).map(e=>eventRow(e,k)))}))};
+const radar=()=>{
+  const pt=(i,r)=>[200+Math.sin(i*Math.PI/4)*r,165-Math.cos(i*Math.PI/4)*r],poly=f=>S.wheel.map((_,i)=>pt(i,f(i)).map(n=>n.toFixed(1)).join()).join(' ');
+  const mk=(t,a,text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;return e};
+  $('radar').replaceChildren(...[2,4,6,8,10].map(n=>mk('polygon',{points:poly(()=>n*12),fill:'none',stroke:'#273043'})),
+    ...S.wheel.map((_,i)=>{const [x,y]=pt(i,120);return mk('line',{x1:200,y1:165,x2:x,y2:y,stroke:'#273043'})}),
+    mk('polygon',{points:poly(i=>(S.wheel[i].score||0)*12),fill:'rgba(255,59,78,.28)',stroke:'#FF3B4E','stroke-width':2.5,'stroke-linejoin':'round'}),
+    ...S.wheel.map((w,i)=>{const [x,y]=pt(i,134);return mk('text',{x,y:y+5,'text-anchor':i%4===0?'middle':i<4?'start':'end'},w.name.length>10?w.name.slice(0,9)+'…':w.name)}));
+  const f=S.wheel.filter(w=>w.score),m=Math.min(...f.map(w=>w.score)),lo=f.filter(w=>w.score===m);
+  $('low').textContent=!f.length?'Gerakkan bar di bawah untuk mula.':f.length<8?`${8-f.length} bahagian belum diisi.`:lo.length===8?`Semua bahagian sama, ${m}/10.`:`Paling rendah: ${lo.map(w=>w.name).join(', ')} (${m}/10). Mula di sini.`};
+const drawRoda=()=>{
+  radar();
+  $('areas').replaceChildren(...S.wheel.map((w,i)=>{
+    const num=el('b',{textContent:w.score??'–'});
+    const name=el('input',{type:'text',id:'nama'+i,value:w.name,maxLength:20,autocomplete:'off',oninput:()=>{w.name=name.value.trim()||AREAS[i];bar.setAttribute('aria-label','Skor '+w.name);save();radar()},onblur:()=>{name.value=w.name}});
+    name.setAttribute('aria-label','Nama bahagian '+(i+1));
+    const bar=el('input',{type:'range',id:'skor'+i,min:1,max:10,step:1});bar.value=w.score??5;
+    const set=()=>{w.score=+bar.value;num.textContent=w.score;save();radar()};
+    bar.oninput=set;bar.onclick=set;bar.setAttribute('aria-label','Skor '+w.name);
+    return el('div',{className:'area'},name,num,bar)}))};
+const drawData=()=>{$('last').textContent=S.lastBackup?'Sandaran terakhir: '+nice(S.lastBackup)+' '+parse(S.lastBackup).getFullYear():'Belum pernah disandarkan.';$('undo').hidden=!before};
+const draw=()=>{
+  for(const v of ['hari','minggu','roda','data'])$('v-'+v).hidden=v!==view;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  ({hari:drawHari,minggu:drawMinggu,roda:drawRoda,data:drawData})[view]()};
+const go=v=>{view=v;if(v==='minggu')week=monday(today());$('msg').textContent='';draw();scrollTo(0,0)};
+
+const openForm=(e,k)=>{
+  edit={e,k};$('dlgT').textContent=e?'Ubah rancangan':'Rancangan baru';$('fErr').textContent='';
+  $('fTitle').value=e?.title??'';$('fDate').value=e?.date??k;$('fTime').value=e?.time??'';$('fRep').value=e?.repeat??'none';
+  const rep=!!e&&e.repeat!=='none';
+  $('fDateL').textContent=rep?'Tarikh mula':'Tarikh';$('fDel').hidden=!e;$('delOne').hidden=!rep;
+  $('delOne').textContent='Padam '+nice(k)+' sahaja';$('delAll').textContent=rep?'Padam semua ulangan':'Padam';
+  $('dlg').showModal()};
+$('form').onsubmit=x=>{
+  x.preventDefault();
+  const v={title:$('fTitle').value.trim(),date:$('fDate').value,time:$('fTime').value,repeat:$('fRep').value};
+  if(!v.title||!okDate(v.date)){$('fErr').textContent='Isi nama rancangan dan tarikh yang betul.';return}
+  if(v.repeat==='weekday'&&[0,6].includes(parse(v.date).getDay()))while([0,6].includes(parse(v.date).getDay()))v.date=plus(v.date,1);
+  const e=edit.e;
+  if(e){if(e.repeat==='none'&&v.repeat==='none'&&e.date!==v.date&&e.done[e.date])e.done={[v.date]:true};
+    if(v.repeat==='none')e.skip={};Object.assign(e,v)}
+  else S.events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...v,done:{},skip:{}});
+  save();$('dlg').close();draw()};
+$('fCancel').onclick=()=>$('dlg').close();
+$('delOne').onclick=()=>{edit.e.skip[edit.k]=true;save();$('dlg').close();draw()};
+$('delAll').onclick=()=>{S.events=S.events.filter(e=>e!==edit.e);save();$('dlg').close();draw()};
+$('addToday').onclick=()=>openForm(null,today());
+$('note').oninput=()=>{day(today()).note=$('note').value;save()};
+$('prev').onclick=()=>{week=plus(week,-7);draw()};$('next').onclick=()=>{week=plus(week,7);draw()};
+$('thisWeek').onclick=()=>{week=monday(today());draw()};
+$('remindB').onclick=()=>go('data');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+// Claude menyekat muat turun dari halaman, jadi di sana hanya butang salin dipaparkan.
+const framed=window.self!==window.top;$('save').hidden=framed;if(framed)$('copy').className='go';
+const text=()=>JSON.stringify({...S,lastBackup:today()});
+const backed=m=>{S.lastBackup=today();save();drawData();$('msg').textContent=m};
+$('save').onclick=()=>{
+  const u=URL.createObjectURL(new Blob([text()],{type:'application/json'})),a=el('a',{href:u,download:`planner-2027-${today()}.json`});
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);backed('Fail dihantar ke folder muat turun. Semak fail itu ada.')};
+$('copy').onclick=async()=>{
+  const t=text();
+  try{await navigator.clipboard.writeText(t);$('out').hidden=true;backed('Sandaran disalin. Tampal di tempat yang selamat sekarang.')}
+  catch{$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();$('msg').textContent='Salin teks dalam kotak itu dan simpan di tempat yang selamat.'}};
+const check=t=>{
+  $('ask').hidden=true;pending=null;
+  try{pending=clean(JSON.parse(t))}catch{$('msg').textContent='Ini bukan sandaran Planner 2027 yang lengkap. Data sekarang tidak diubah.';return}
+  $('msg').textContent='';$('askT').textContent=`Sandaran ini ada ${pending.events.length} rancangan dan ${Object.keys(pending.days).length} hari catatan. Semua data sekarang akan diganti.`;$('ask').hidden=false};
+$('file').onchange=async()=>{const f=$('file').files[0];if(f)check(await f.text());$('file').value=''};
+$('restore').onclick=()=>check($('paste').value);
+$('no').onclick=()=>{pending=null;$('ask').hidden=true};
+$('yes').onclick=()=>{before=locked?null:S;S=pending;pending=null;locked=false;save();$('ask').hidden=true;$('paste').value='';drawData();$('msg').textContent='Data sudah dipulihkan.'};
+$('undo').onclick=()=>{S=before;before=null;save();drawData();$('msg').textContent='Data asal dikembalikan.'};
+
+// Tukar hari bila lepas tengah malam, dan ikut perubahan dari tab lain.
+const roll=()=>{if(today()!==shown){shown=today();if(!$('dlg').open)draw()}};
+setInterval(roll,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});
+addEventListener('storage',e=>{if(e.key===KEY){if($('dlg').open)$('dlg').close();load();draw()}});
+load();draw();
+if('serviceWorker' in navigator&&!framed)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
