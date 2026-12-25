@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0B0F17;--card:#121824;--line:#273043;--ink:#EEF1F6;--dim:#9AA5B8;--red:#FF3B4E;--head:"Chakra Petch",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0B0F17;--card:#121824;--line:#273043;--ink:#EEF1F6;--dim:#9AA5B8;--red:#FF5C77;--head:"Chakra Petch",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(circle at 10% 0,rgba(255,59,78,.2),transparent 340px) no-repeat var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
@@ -51,14 +51,14 @@ section{display:grid;gap:14px}
 </style>
 <section id="v-hari">
   <div class="hero" id="hero"><i class="orb"></i><svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46Q60 6 130 40T260 30T400 44V90H0Z" fill="rgba(8,10,28,.38)"/><path d="M0 64Q90 34 180 60T330 54T400 62V90H0Z" fill="rgba(8,10,28,.62)"/></svg><div class="top"><div><p id="salam"></p><p class="dim" id="hari"></p><h1 id="tarikh"></h1><p class="dim" id="baki"></p></div>
-    <svg id="ring" viewBox="0 0 92 92" role="img"><defs><linearGradient id="g"><stop stop-color="#FFC933"/><stop offset="1" stop-color="#FF5FA8"/></linearGradient></defs><circle cx="46" cy="46" r="38" stroke="#273043"/><circle id="arc" cx="46" cy="46" r="38" stroke="url(#g)" stroke-linecap="round" transform="rotate(-90 46 46)"/><text x="46" y="54" id="pct"></text></svg></div>
+    <svg id="ring" viewBox="0 0 92 92" role="img"><circle cx="46" cy="46" r="38" stroke="#273043"/><circle id="arc" cx="46" cy="46" r="38" stroke="#FFD98A" stroke-linecap="round" transform="rotate(-90 46 46)"/><text x="46" y="54" id="pct"></text></svg></div>
     <div class="year"><b id="yNum"></b><span id="yText"></span><div class="bar"><i id="yBar"></i></div></div></div>
   <div id="strip" aria-label="Minggu ini"></div>
   <div class="card" id="remind" hidden><p id="remindT"></p><div class="btns"><button id="remindB">Buat sandaran</button></div></div>
   <div class="card hot"><h2>3 perkara utama</h2><div id="top3"></div></div>
-  <div class="card c-jadual"><div class="row"><h2 class="grow">Jadual hari ini</h2><button id="addToday">Tambah</button></div><p id="nextT" hidden></p><div id="todayList"></div></div>
+  <div class="card"><div class="row"><h2 class="grow">Jadual hari ini</h2><button id="addToday">Tambah</button></div><p id="nextT" hidden></p><div id="todayList"></div></div>
   <button class="card wheel" id="mini"><svg id="miniR" viewBox="0 0 100 100" aria-hidden="true"></svg><span><strong>Roda Hidup</strong><span class="dim" id="miniT"></span></span></button>
-  <div class="card c-nota"><h2><label for="note">Satu baris hari ini</label></h2><input id="note" maxlength="200" placeholder="Apa yang patut diingat?" autocomplete="off"></div>
+  <div class="card"><h2><label for="note">Satu baris hari ini</label></h2><input id="note" maxlength="200" placeholder="Apa yang patut diingat?" autocomplete="off"></div>
 </section>
 
 <style>
@@ -146,14 +146,12 @@ dialog[open]{animation:naik .32s cubic-bezier(.34,1.3,.64,1)}@keyframes naik{fro
 #toast{position:fixed;left:16px;right:16px;bottom:calc(100px + env(safe-area-inset-bottom));max-width:420px;margin:auto;padding:14px 18px;border-radius:16px;background:#fff;color:#16040A;font-weight:700;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .35s cubic-bezier(.34,1.3,.64,1);pointer-events:none}#toast.on{opacity:1;transform:none}
 .spark{position:fixed;z-index:9;pointer-events:none;width:8px;height:8px;border-radius:2px}
 /* Warna: --c ialah warna benda itu sendiri, --s warna skrin */
-#v-hari{--s:#FF5FA8}#v-minggu{--s:#5AA5FF}#v-roda{--s:#FFC933}#v-data{--s:#35D687}
-body{background:radial-gradient(circle at 0 0,rgba(165,107,255,.24),transparent 360px) no-repeat,var(--bg)}
-body::before{background:radial-gradient(circle 300px at 105% 45%,rgba(255,95,168,.17),transparent),radial-gradient(circle 320px at -10% 85%,rgba(31,207,208,.17),transparent),linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/32px 100%}
-section>h1{color:var(--s);text-shadow:0 0 24px color-mix(in srgb,var(--s) 45%,transparent)}
-.card{--c:var(--s);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 21%,#151B29),#101622 75%);border-color:color-mix(in srgb,var(--c) 38%,#273043)}
-.hot{--c:#FF5FA8;border-color:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 18px color-mix(in srgb,var(--c) 22%,transparent)}
-.c-jadual{--c:#4D9BFF}.wheel{--c:#A56BFF}.c-nota{--c:#FFC933}
-.card>h2,.card>.row>h2,.wheel strong{color:color-mix(in srgb,var(--c) 55%,#fff)}
+section{--s:#6FAEFF}
+body{background:radial-gradient(circle at 0 0,rgba(110,100,220,.16),transparent 360px) no-repeat,var(--bg)}
+body::before{background:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/32px 100%}
+section>h1{text-shadow:none}
+.card{--c:var(--s);background:linear-gradient(160deg,#1A2130,#101622 75%);border-color:#273043}
+.hot{--c:var(--red);border-color:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 18px color-mix(in srgb,var(--c) 22%,transparent)}
 .hero{border-color:rgba(255,255,255,.2);background:var(--sky)}.hero>div{position:relative}.hero .dim{color:rgba(255,255,255,.9)}.hero h1{text-shadow:0 2px 14px rgba(8,10,28,.4)}
 .hero{--sky:linear-gradient(165deg,#1B1650,#4A1D7A 50%,#8A2466);--orb:#FFF3CF}
 .hero[data-sky=fajar]{--sky:linear-gradient(165deg,#3B2A86,#A0357A 55%,#CF5F3A);--orb:#FFD56B}
@@ -161,28 +159,27 @@ section>h1{color:var(--s);text-shadow:0 0 24px color-mix(in srgb,var(--s) 45%,tr
 .hero[data-sky=senja]{--sky:linear-gradient(165deg,#5B1E78,#B2305C 50%,#D4571F);--orb:#FFC24A}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(#fff 1px,transparent 1.6px) 12px 9px/67px 53px,radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.5px) 40px 31px/91px 71px;opacity:.55}.hero[data-sky=siang]::before,.hero[data-sky=senja]::before{opacity:0}
 .orb{position:absolute;right:30px;bottom:34px;width:58px;height:58px;border-radius:50%;background:var(--orb);box-shadow:0 0 34px color-mix(in srgb,var(--orb) 55%,transparent);animation:terbit 1s cubic-bezier(.2,.9,.3,1) backwards}@keyframes terbit{from{transform:translateY(70px)}}
-.hills{position:absolute;left:0;bottom:0;width:100%;height:84px}.year .bar i{background:linear-gradient(90deg,#FFC933,#FF5FA8)}.sum .bar i{background:linear-gradient(90deg,#1FCFD0,#35D687)}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:84px}.year .bar i{background:#FFD98A}.sum .bar i{background:var(--c)}
 .tick[aria-checked=true] i{background:var(--c);border-color:var(--c)}.tick i{border-color:color-mix(in srgb,var(--c) 65%,#67738A)}
-#top3 .row:nth-child(1){--c:#FF5FA8}#top3 .row:nth-child(2){--c:#FF9A3D}#top3 .row:nth-child(3){--c:#1FCFD0}#top3 .tick[aria-checked=false] i::after{color:var(--c)}
+#top3 .tick[aria-checked=false] i::after{color:var(--c)}
 .ev time,.quick b{color:var(--c)}.quick button{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 17%,#151B29)}
 .ev.next{background:color-mix(in srgb,var(--c) 20%,transparent)}#nextT{color:#A9CEFF}
-#strip button{background:color-mix(in srgb,var(--c) 15%,#151B29);border-color:color-mix(in srgb,var(--c) 32%,transparent);color:color-mix(in srgb,var(--c) 55%,#fff)}
-#strip span{background:radial-gradient(#151C2A 61%,transparent 63%),conic-gradient(var(--c) var(--p),color-mix(in srgb,var(--c) 26%,#263045) 0)}
-#strip .now{background:var(--c);border-color:#fff;color:#0B0F17;font-weight:700}
-.day .num,.day.now .num,.day.free .num,.day.now h3{color:var(--c)}.day.now{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 42%,#151B29),#101622);border-color:var(--c)}
-.day.free{background:color-mix(in srgb,var(--c) 9%,#121824)}.day .row>button{color:var(--c);font-weight:700;font-size:20px;background:color-mix(in srgb,var(--c) 16%,#151B29);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
-.avg b{color:#FFC933;text-shadow:0 0 24px rgba(255,201,51,.45)}.area b{color:var(--c)}#radar text{font-weight:600}
+#strip button{--c:var(--s);background:#151B29;border-color:#273043;color:var(--dim)}
+#strip span{background:radial-gradient(#151C2A 61%,transparent 63%),conic-gradient(var(--c) var(--p),#2C374D 0)}
+#strip .now{--c:var(--red);background:var(--c);border-color:#fff;color:#0B0F17;font-weight:700}
+.day .num{color:var(--ink)}.day.free .num{color:#7F8AA0}.day.now .num,.day.now h3{color:var(--c)}.day.now{--c:var(--red);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#151B29),#101622);border-color:var(--c)}
+.day.free{background:#101622}.day .row>button{color:var(--c);font-weight:700;font-size:20px;background:color-mix(in srgb,var(--c) 16%,#151B29);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.avg b{color:var(--ink);text-shadow:none}.area b{color:var(--c)}#radar text{font-weight:600}
 .area input::-webkit-slider-runnable-track{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#101622),var(--c)) 0/var(--p) 100% no-repeat #273043}.area input::-webkit-slider-thumb{border-color:var(--c)}.area input::-moz-range-progress{background:var(--c)}.area input::-moz-range-thumb{border-color:var(--c)}
-nav button svg{color:var(--c)}nav [aria-current] svg{color:inherit}#ind{background:var(--c);transition:transform .4s cubic-bezier(.34,1.3,.64,1),background .3s}
 dialog{border-color:#5AA5FF}#delAll,#delOne{color:#FF8C98}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 </style>
 <div id="toast" role="status"></div>
 <nav aria-label="Menu utama"><i id="ind"></i>
-  <button data-v="hari" style="--c:#FF5FA8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Hari Ini</button>
-  <button data-v="minggu" style="--c:#5AA5FF"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Minggu</button>
-  <button data-v="roda" style="--c:#FFC933"><svg viewBox="0 0 24 24"><path d="m8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7zM12 12 8.5 3.5M12 12l8.500 3.500M12 12l-8.500 3.500"/></svg>Roda</button>
-  <button data-v="data" style="--c:#35D687"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 19.500h16"/></svg>Sandaran</button>
+  <button data-v="hari"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Hari Ini</button>
+  <button data-v="minggu"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Minggu</button>
+  <button data-v="roda"><svg viewBox="0 0 24 24"><path d="m8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7zM12 12 8.5 3.5M12 12l8.500 3.500M12 12l-8.500 3.500"/></svg>Roda</button>
+  <button data-v="data"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4 19.500h16"/></svg>Sandaran</button>
 </nav>
 <dialog id="dlg" aria-labelledby="dlgT"><form id="form">
   <h2 id="dlgT"></h2>
@@ -202,9 +199,6 @@ const BULAN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','Sept
 const AREAS=['Badan','Minda','Ibadah','Keluarga','Kerja','Duit','Ilmu','Rehat'];
 const C=['#FF6B57','#FF9A3D','#FFC933','#35D687','#1FCFD0','#5AA5FF','#B07CFF','#FF5FA8'];
 const tint=(e,c)=>{e.style.setProperty('--c',c);return e};
-const dayC=k=>C[(parse(k).getDay()+6)%7];
-// Nama rancangan yang sama sentiasa dapat warna yang sama.
-const nameC=t=>{let h=7;for(const x of t.toLowerCase())h=(h*31+x.codePointAt(0))>>>0;return C[h%8]};
 const REP=['none','daily','weekday','weekly'];
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 const pad=n=>String(n).padStart(2,'0');
@@ -270,7 +264,7 @@ const tick=(on,name,fn)=>{
   const b=el('button',{type:'button',className:'tick',onclick:()=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);fn(v);if(v){const q=b.getBoundingClientRect();spark(q.x+q.width/2,q.y+q.height/2,10,46);try{navigator.vibrate?.(12)}catch{}praise()}}},el('i'));
   b.setAttribute('role','checkbox');b.setAttribute('aria-checked',on);b.setAttribute('aria-label',name);return b};
 const eventRow=(e,k)=>{
-  const row=el('div',{className:'ev'+(e.done[k]?' done':'')});row.dataset.id=e.id;tint(row,nameC(e.title));
+  const row=el('div',{className:'ev'+(e.done[k]?' done':'')});row.dataset.id=e.id;
   row.append(tick(!!e.done[k],'Siap: '+e.title,v=>{if(v)e.done[k]=true;else delete e.done[k];row.classList.toggle('done',v);save();ring();row.closest('.day')?.upd()}),
     el('button',{type:'button',className:'open',onclick:()=>openForm(e,k)},el('time',{textContent:e.time||'–'}),el('span',{textContent:e.title})));
   return row};
@@ -284,7 +278,7 @@ const ring=()=>{
 const strip=()=>{const m=monday(today());
   $('strip').replaceChildren(...[0,1,2,3,4,5,6].map(n=>{
     const k=plus(m,n),{all,ok}=stat(k),d=parse(k),dot=el('span',{textContent:d.getDate()});dot.style.setProperty('--p',(all?ok/all*100:0)+'%');
-    const b=el('button',{type:'button',className:k===today()?'now':'',onclick:()=>{go('minggu');$('week').children[n].scrollIntoView({block:'center'})}},HARI[d.getDay()].slice(0,3),dot);tint(b,dayC(k));
+    const b=el('button',{type:'button',className:k===today()?'now':'',onclick:()=>{go('minggu');$('week').children[n].scrollIntoView({block:'center'})}},HARI[d.getDay()].slice(0,3),dot);
     b.setAttribute('aria-label',`${HARI[d.getDay()]} ${nice(k)}, ${ok} daripada ${all} siap`);return b}))};
 const nextUp=()=>{
   const d=new Date(),now=d.getHours()*60+d.getMinutes(),k=today(),min=e=>+e.time.slice(0,2)*60+ +e.time.slice(3);
@@ -306,7 +300,7 @@ const drawHari=()=>{
     return el('div',{className:'row',style:'margin-bottom:8px'},tick(x.d,'Siap: perkara utama '+(i+1),v=>{day(k).top[i].d=v;inp.className=v?'done':'';save();ring()}),inp)}));
   const ev=eventsOn(k);
   $('todayList').replaceChildren(...(ev.length?ev.map(e=>eventRow(e,k)):[el('p',{className:'dim',textContent:'Tiada jadual untuk hari ini. Mula dengan satu:'}),
-    el('div',{className:'quick'},...[['07:00','Senaman'],['09:00','Kerja fokus'],['17:30','Masa keluarga'],['21:30','Membaca']].map(([time,title])=>tint(el('button',{type:'button',onclick:()=>openForm(null,k,{title,time})},el('b',{textContent:time}),' '+title),nameC(title))))]));
+    el('div',{className:'quick'},...[['07:00','Senaman'],['09:00','Kerja fokus'],['17:30','Masa keluarga'],['21:30','Membaca']].map(([time,title])=>el('button',{type:'button',onclick:()=>openForm(null,k,{title,time})},el('b',{textContent:time}),' '+title)))]));
   $('note').placeholder=['Apa yang patut diingat?','Apa yang anda syukuri?','Apa yang berjalan lancar?','Apa yang anda belajar?','Siapa yang membantu anda?','Apa yang buat anda ketawa?','Apa yang mahu diulang esok?'][now.getDay()];
   mini();
   $('note').value=d?.note??'';
@@ -322,12 +316,12 @@ const drawMinggu=()=>{
     add.setAttribute('aria-label','Tambah pada '+HARI[parse(k).getDay()]);
     const ev=eventsOn(k),info=el('p',{className:'dim'}),h=el('h3',{textContent:HARI[parse(k).getDay()]});h.setAttribute('aria-label',HARI[parse(k).getDay()]+', '+nice(k));
     const box=el('div',{className:'card day'+(k===today()?' now':'')+(ev.length?'':' free')},el('div',{className:'row'},el('span',{className:'num',textContent:parse(k).getDate()}),el('div',{className:'grow'},h,info),add),...ev.map(e=>eventRow(e,k)));
-    tint(box,dayC(k));box.upd=()=>{info.textContent=ev.length?`${ev.filter(e=>e.done[k]).length} daripada ${ev.length} siap`:'Kosong';sum()};box.upd();return box}))};
+    box.upd=()=>{info.textContent=ev.length?`${ev.filter(e=>e.done[k]).length} daripada ${ev.length} siap`:'Kosong';sum()};box.upd();return box}))};
 const sum=()=>{let all=0,ok=0;for(let n=0;n<7;n++){const k=plus(week,n);for(const e of eventsOn(k)){all++;if(e.done[k])ok++}}
   $('sumN').textContent=all;$('sumT').textContent=all?`rancangan minggu ini, ${ok} siap`:'rancangan. Tekan + untuk mula.';$('sumB').style.transform=`scaleX(${all?ok/all:0})`};
 const lowest=()=>{const f=S.wheel.filter(w=>w.score),m=Math.min(...f.map(w=>w.score)),lo=f.filter(w=>w.score===m);return {f,m,lo}};
 const svgEl=(t,a,text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;return e};
-// Lapan kelopak, satu warna setiap bahagian. Bahagian paling rendah bergaris putih.
+// Lapan kelopak: satu-satunya tempat 8 warna digunakan, satu setiap bahagian. Bahagian paling rendah bergaris putih.
 const petals=(x,y,u,lo,grow)=>{
   const path=(i,r)=>{const q=a=>[x+Math.sin(a)*r,y-Math.cos(a)*r].map(n=>n.toFixed(1)).join(),m=i*Math.PI/4;return `M${x},${y}L${q(m-.37)}A${r},${r} 0 0 1 ${q(m+.37)}Z`};
   return [...C.map((c,i)=>svgEl('path',{d:path(i,u*10),fill:c,opacity:.15})),
@@ -356,7 +350,7 @@ const drawData=()=>{$('last').textContent=S.lastBackup?'Sandaran terakhir: '+nic
 const draw=()=>{
   for(const v of ['hari','minggu','roda','data'])$('v-'+v).hidden=v!==view;
   document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  tint($('ind'),['#FF5FA8','#5AA5FF','#FFC933','#35D687'][['hari','minggu','roda','data'].indexOf(view)]);$('ind').style.transform=`translateX(${['hari','minggu','roda','data'].indexOf(view)*100}%)`;
+  $('ind').style.transform=`translateX(${['hari','minggu','roda','data'].indexOf(view)*100}%)`;
   ({hari:drawHari,minggu:drawMinggu,roda:drawRoda,data:drawData})[view]()};
 const go=v=>{view=v;if(v==='minggu')week=monday(today());$('msg').textContent='';draw();scrollTo(0,0)};
 
